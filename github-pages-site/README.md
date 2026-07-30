@@ -10,6 +10,16 @@ This folder is ready to upload to GitHub Pages.
 - `assets/mona-sans.ttf` - local font file
 - `assets/tayto.mov` - Tayto campaign video
 - `assets/hennessy-results.png` - Hennessy results image
+- `assets/hse-hepc-social.mp4` - HSE Hepatitis C campaign video
+- `assets/hse-hepc-*.jpg` - HSE Hepatitis C campaign creative examples
+- `assets/hse-hepc-results.png` - HSE Hepatitis C campaign results image
+- `assets/hse-hiv-results.png` - You, Me & HIV campaign results image
+- `assets/hse-hiv-organic.mp4` - You, Me & HIV organic campaign video
+- `assets/hse-drugs-video.mp4` - Drugs.ie campaign video
+- `assets/hse-drugs-*.jpg` - Drugs.ie static creative examples
+- `assets/hse-drugs-results.png` - Drugs.ie results image
+- `assets/jack-daniels-district.mp4` - Jack Daniel's x District campaign video
+- `assets/jack-daniels-results.png` - Jack Daniel's x District results image
 - `.nojekyll` - tells GitHub Pages to serve this as a plain static site
 
 ## Hennessy Video Note

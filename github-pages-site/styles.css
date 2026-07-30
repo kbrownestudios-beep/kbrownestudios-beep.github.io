@@ -399,6 +399,225 @@ h3 {
   font-weight: 850;
 }
 
+.hse-case {
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+}
+
+.hse-media {
+  display: grid;
+  grid-template-rows: minmax(340px, auto) auto;
+}
+
+.hse-media video {
+  min-height: 340px;
+}
+
+.asset-mosaic {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border-top: 1px solid var(--line);
+}
+
+.asset-mosaic img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.creative-carousel {
+  position: relative;
+  background: var(--ink);
+  border-top: 1px solid var(--line);
+}
+
+.carousel-track {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.carousel-track img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  object-fit: cover;
+  transition: opacity .18s ease;
+}
+
+.carousel-track img.is-active {
+  opacity: 1;
+}
+
+.carousel-button {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, .72);
+  border-radius: 999px;
+  background: rgba(17, 17, 17, .66);
+  color: var(--white);
+  cursor: pointer;
+  font-size: 2rem;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.carousel-button:hover,
+.carousel-button:focus-visible {
+  background: var(--white);
+  color: var(--ink);
+}
+
+.carousel-button.previous {
+  left: .8rem;
+}
+
+.carousel-button.next {
+  right: .8rem;
+}
+
+.hse-results {
+  margin-top: 1.5rem;
+  border: 1px solid var(--line);
+}
+
+.hse-results div:nth-child(1) {
+  background: #ff5a1f;
+}
+
+.hse-results div:nth-child(2) {
+  background: #9624e8;
+  color: var(--white);
+}
+
+.hse-results div:nth-child(3) {
+  background: #ff0784;
+  color: var(--white);
+}
+
+.hse-results div:nth-child(4) {
+  background: #43d5b0;
+}
+
+.embed-media {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--ink);
+}
+
+.embed-media iframe,
+.embed-media video {
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 4 / 5;
+  display: block;
+  border: 0;
+  background: var(--ink);
+  object-fit: contain;
+}
+
+.results-image {
+  width: 100%;
+  border-top: 1px solid var(--line);
+}
+
+.hiv-results {
+  margin-top: 1.5rem;
+  border: 1px solid var(--line);
+}
+
+.hiv-results div:nth-child(1) {
+  background: #ff5a1f;
+}
+
+.hiv-results div:nth-child(2) {
+  background: #9624e8;
+  color: var(--white);
+}
+
+.hiv-results div:nth-child(3) {
+  background: #ff0784;
+  color: var(--white);
+}
+
+.hiv-results div:nth-child(4) {
+  background: #43d5b0;
+}
+
+.drugs-case {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+}
+
+.drugs-media {
+  display: grid;
+  grid-template-rows: auto auto;
+}
+
+.drugs-media video {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  display: block;
+  object-fit: cover;
+  background: var(--ink);
+}
+
+.drugs-results {
+  margin-top: 1.5rem;
+  border: 1px solid var(--line);
+}
+
+.drugs-results div:nth-child(1) {
+  background: #ff5a1f;
+}
+
+.drugs-results div:nth-child(2) {
+  background: #9624e8;
+  color: var(--white);
+}
+
+.drugs-results div:nth-child(3) {
+  background: #ff0784;
+  color: var(--white);
+}
+
+.drugs-results div:nth-child(4) {
+  background: #43d5b0;
+}
+
+.jack-results {
+  margin-top: 1.5rem;
+  border: 1px solid var(--line);
+}
+
+.jack-results div:nth-child(1) {
+  background: #ff5a1f;
+}
+
+.jack-results div:nth-child(2) {
+  background: #9624e8;
+  color: var(--white);
+}
+
+.jack-results div:nth-child(3) {
+  background: #ff0784;
+  color: var(--white);
+}
+
+.jack-results div:nth-child(4) {
+  background: #43d5b0;
+}
+
 .work-grid {
   margin-top: 1rem;
   display: grid;
@@ -541,6 +760,8 @@ h3 {
   .work-grid,
   .case-study,
   .case-study.reverse,
+  .hse-case,
+  .drugs-case,
   .approach-grid,
   .about-section {
     grid-template-columns: 1fr;
@@ -570,5 +791,9 @@ h3 {
 
   .case-details div {
     grid-template-columns: 1fr;
+  }
+
+  .asset-mosaic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
