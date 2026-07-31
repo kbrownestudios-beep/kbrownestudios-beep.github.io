@@ -1047,6 +1047,24 @@ h3 {
   max-width: 760px;
 }
 
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .85rem;
+  margin-top: 1.5rem;
+}
+
+.button.light.secondary {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.button.light.secondary:hover,
+.button.light.secondary:focus-visible {
+  background: #050505;
+  color: var(--accent);
+}
+
 .contact-emblem {
   position: relative;
   width: clamp(220px, 28vw, 420px);
