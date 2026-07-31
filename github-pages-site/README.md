@@ -6,42 +6,26 @@ This folder is ready to upload to GitHub Pages.
 
 - `index.html` - the portfolio page
 - `styles.css` - the site styling
-- `assets/header-background.jpg` - temporary hero image from the WordPress export
+- `assets/kevin-browne-portrait.png` - hero portrait image
 - `assets/mona-sans.ttf` - local font file
 - `assets/tayto.mov` - Tayto campaign video
+- `assets/hennessy-district-compressed.mp4` - Hennessy campaign video
+- `assets/foim-carousel-*.mp4` - Future of Irish Music carousel videos
+- `assets/foim-district-cover.jpg` - Future of Irish Music article preview image
 - `assets/hennessy-results.png` - Hennessy results image
 - `assets/hse-hepc-social.mp4` - HSE Hepatitis C campaign video
 - `assets/hse-hepc-*.jpg` - HSE Hepatitis C campaign creative examples
 - `assets/hse-hepc-results.png` - HSE Hepatitis C campaign results image
 - `assets/hse-hiv-results.png` - You, Me & HIV campaign results image
 - `assets/hse-hiv-organic.mp4` - You, Me & HIV organic campaign video
+- `assets/hse-hiv-phase2-ad04.mp4` - You, Me & HIV Meta campaign video
 - `assets/hse-drugs-video.mp4` - Drugs.ie campaign video
 - `assets/hse-drugs-*.jpg` - Drugs.ie static creative examples
 - `assets/hse-drugs-results.png` - Drugs.ie results image
 - `assets/jack-daniels-district.mp4` - Jack Daniel's x District campaign video
+- `assets/jack-daniels-preview.mp4` - Jack Daniel's District article preview video
 - `assets/jack-daniels-results.png` - Jack Daniel's x District results image
 - `.nojekyll` - tells GitHub Pages to serve this as a plain static site
-
-## Hennessy Video Note
-
-The Hennessy video is not included in this folder because it is 111 MB. GitHub blocks normal repository files at 100 MB.
-
-Use this free route instead:
-
-1. Create the GitHub repository.
-2. Upload this site folder to the repository.
-3. Create a GitHub Release.
-4. Attach the Hennessy video to the Release.
-5. Copy the release asset URL.
-6. In `index.html`, replace:
-
-```text
-HENNESSY_RELEASE_VIDEO_URL_HERE
-```
-
-with the release asset URL.
-
-GitHub's release assets can be under 2 GiB per file, so the 111 MB video fits there.
 
 ## Publishing With GitHub Pages
 
