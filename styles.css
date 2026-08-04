@@ -335,6 +335,10 @@ h3 {
   order: 6;
 }
 
+.cupra-case {
+  order: 7;
+}
+
 .case-study,
 .work-grid {
   max-width: var(--max);
@@ -1037,6 +1041,10 @@ h3 {
   max-width: var(--max);
 }
 
+.contact-section h2 {
+  margin-bottom: clamp(1.4rem, 3vw, 2.4rem);
+}
+
 .contact-section p {
   max-width: 670px;
   color: #d8d1c7;
@@ -1578,6 +1586,27 @@ h2 {
   align-content: start;
   grid-template-rows: auto auto;
   padding: clamp(1rem, 2.4vw, 1.6rem);
+}
+
+.cupra-media {
+  align-content: start;
+  grid-template-rows: auto auto;
+  padding: clamp(1rem, 2.4vw, 1.6rem);
+}
+
+.cupra-video-carousel {
+  width: min(64%, 360px);
+  margin: 1rem auto 1.25rem;
+  border-color: rgba(255, 204, 61, .22);
+}
+
+.cupra-video-carousel .carousel-track {
+  aspect-ratio: 4 / 5;
+}
+
+.cupra-video-carousel video {
+  min-height: 0;
+  object-fit: contain;
 }
 
 .jack-media > .video-frame:first-child {
