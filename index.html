@@ -81,8 +81,7 @@
 
       <section class="client-reel" aria-labelledby="client-reel-title">
         <div class="client-reel-heading">
-          <p class="eyebrow">Client signal</p>
-          <h2 id="client-reel-title">Brands, institutions and culture-makers I’ve helped move.</h2>
+          <h2 id="client-reel-title">Brands, institutions and culture-makers I’ve worked with</h2>
         </div>
         <div class="logo-reel" aria-label="Client logos including Hennessy, HSE Ireland, Jack Daniel's, Diageo, Heineken, Jameson, Cadbury, Smirnoff, AIB, An Post, Cupra, KFC, Maxol, Museum of Literature Ireland and Novartis">
           <div class="logo-track">
@@ -601,7 +600,7 @@
           <h2 id="contact-title">Give me the brief. Let’s get it moving.</h2>
           <p>Tell me about your next big challenge, the deadline and what success looks like. I’ll respond quickly with clear next steps and we will work on a focused plan together, all while keeping you fully informed from first response to final delivery.</p>
           <div class="contact-actions" aria-label="Contact links">
-            <a class="button primary light" href="mailto:kbrownestudios@gmail.com?subject=Portfolio%20enquiry">Email me</a>
+            <a class="button primary light" href="mailto:kbrownestudios@gmail.com?subject=services%20Enquiry">Email me</a>
             <a class="button secondary light" href="https://www.linkedin.com/in/kevin-mark-browne/" target="_blank" rel="noreferrer">LinkedIn</a>
           </div>
           <div class="email-inline">
@@ -612,9 +611,7 @@
         </div>
         <div class="contact-emblem" aria-hidden="true">
           <span class="emblem-ring"></span>
-          <span class="emblem-chaos">?</span>
           <span class="emblem-arrow">→</span>
-          <span class="emblem-signal">!</span>
         </div>
       </section>
     </main>
@@ -662,7 +659,8 @@
         video.addEventListener("pointerenter", () => loadVideo(video));
         video.addEventListener("play", () => pauseOtherVideos(video));
 
-        if (video.matches("[data-preview-video]")) return;
+        // Only hero videos need a custom play overlay. Slides use native controls.
+        if (video.matches("[data-preview-video]") || video.closest(".video-carousel")) return;
 
         const parent = video.parentElement;
         if (!parent || parent.classList.contains("video-frame")) return;
@@ -672,11 +670,6 @@
         if (video.classList.contains("featured-video")) {
           frame.classList.add("featured-video-frame");
         }
-        if (video.classList.contains("is-active")) {
-          frame.classList.add("is-active");
-          video.classList.remove("is-active");
-        }
-
         parent.insertBefore(frame, video);
         frame.appendChild(video);
 
@@ -690,16 +683,6 @@
         overlay.addEventListener("click", () => {
           loadVideo(video);
           video.play().catch(() => {});
-        });
-
-        video.addEventListener("click", () => {
-          if (!video.closest(".video-carousel")) return;
-          loadVideo(video);
-          if (video.paused) {
-            video.play().catch(() => {});
-          } else {
-            video.pause();
-          }
         });
 
         video.addEventListener("play", () => overlay.classList.add("is-hidden"));
@@ -722,16 +705,12 @@
           return;
         }
 
-        const getSlideVideo = (slide) => slide.tagName === "VIDEO" ? slide : slide.querySelector("video");
-
         const showSlide = (index) => {
-          const activeVideo = getSlideVideo(slides[current]);
-          if (activeVideo) activeVideo.pause();
+          if (slides[current] instanceof HTMLVideoElement) slides[current].pause();
           slides[current].classList.remove("is-active");
           current = (index + slides.length) % slides.length;
           slides[current].classList.add("is-active");
-          const nextVideo = getSlideVideo(slides[current]);
-          if (nextVideo) loadVideo(nextVideo);
+          if (slides[current] instanceof HTMLVideoElement) loadVideo(slides[current]);
         };
 
         previous.addEventListener("click", () => showSlide(current - 1));
