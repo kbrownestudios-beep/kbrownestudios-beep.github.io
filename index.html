@@ -163,14 +163,64 @@
       </section>
 
       <section class="section work-section" id="work" aria-labelledby="work-title">
-        <div class="section-heading">
-          <p class="eyebrow">Selected work</p>
-          <h2 id="work-title">Big briefs. Sharp thinking. Work that refuses to blend in.</h2>
+        <div class="section-heading work-heading">
+          <h2 id="work-title">Selected work<span aria-hidden="true">.</span></h2>
+          <p>Big briefs. Sharp thinking.<br> Work that refuses to blend in.</p>
         </div>
 
-        <div class="case-study tayto-case">
+        <div id="work-browser" hidden>
+          <div class="industry-filters" role="group" aria-label="Filter work by industry">
+            <button type="button" aria-pressed="true">All work</button>
+            <button type="button" aria-pressed="false">Healthcare</button>
+            <button type="button" aria-pressed="false">Culture &amp; heritage</button>
+            <button type="button" aria-pressed="false">Alcohol</button>
+            <button type="button" aria-pressed="false">FMCG</button>
+            <button type="button" aria-pressed="false">Automotive</button>
+          </div>
+          <div class="sr-only" role="status" id="work-status"></div>
+          <div class="project-grid"></div>
+          <!-- Icons: Lucide, see assets/work/lucide-license.txt -->
+          <template id="project-link">
+            <a class="project-link" aria-haspopup="dialog">
+              <span class="project-image"><img alt="" loading="lazy" decoding="async"></span>
+              <span class="project-label">
+                <span class="project-client"></span>
+                <span class="project-title"></span>
+                <svg class="work-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                <span class="project-intro"></span>
+              </span>
+            </a>
+          </template>
+        </div>
+
+        <dialog class="work-dialog" aria-label="Case study">
+          <div class="project-bar">
+            <div class="project-toolbar">
+              <label class="project-category">
+                <span aria-hidden="true"></span>
+                <svg class="work-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                <select aria-label="Browse case studies by industry" title="Browse case studies by industry"></select>
+              </label>
+              <span class="project-counter"></span>
+              <button type="button" class="project-prev" aria-label="Previous case study" title="Previous case study">
+                <svg class="work-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+              </button>
+              <button type="button" class="project-next" aria-label="Next case study" title="Next case study">
+                <svg class="work-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+              <button type="button" class="project-close" aria-label="Back to selected work" title="Back to selected work" autofocus>
+                <svg class="work-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </button>
+            </div>
+            <span class="sr-only" role="status" id="study-status"></span>
+          </div>
+        </dialog>
+
+        <div id="case-library">
+
+        <div class="case-study tayto-case" id="tayto" data-industry="FMCG" data-client="Tayto" data-cover="assets/work/tayto.jpg">
           <div class="case-media tayto-media">
-            <video controls preload="metadata" playsinline>
+            <video controls preload="none" playsinline poster="assets/work/tayto.jpg">
               <source src="assets/tayto.mov" type="video/mp4">
               Your browser does not support the video tag.
             </video>
@@ -206,7 +256,64 @@
           </article>
         </div>
 
-        <div class="case-study hennessy-case">
+        <div class="case-study site-study" id="trinity" data-industry="Culture &amp; heritage" data-client="Trinity College Dublin" data-cover="assets/work/trinity-long-room.jpg">
+          <div class="case-media site-media">
+            <div class="page-previews">
+              <p class="meta">Current website</p>
+              <div class="page-tabs" role="group" aria-label="Website page previews" hidden></div>
+              <a class="page-preview" href="https://www.visittrinity.ie/book-of-kells-experience/" target="_blank" rel="noreferrer" data-page="Book of Kells">
+                <img src="assets/work/trinity-kells.jpg" width="1280" height="840" alt="The Book of Kells Experience page with the Long Room and a booking link" loading="lazy" decoding="async">
+                <span>Open Book of Kells page <span aria-hidden="true">↗</span></span>
+              </a>
+              <a class="page-preview" href="https://www.visittrinity.ie/stay/" target="_blank" rel="noreferrer" data-page="Stay">
+                <img src="assets/work/trinity-stay.jpg" width="1280" height="840" alt="Trinity’s accommodation page with campus stay options" loading="lazy" decoding="async">
+                <span>Open Stay page <span aria-hidden="true">↗</span></span>
+              </a>
+              <a class="page-preview" href="https://www.visittrinity.ie/venue-hire-partnerships/" target="_blank" rel="noreferrer" data-page="Events">
+                <img src="assets/work/trinity-events.jpg" width="1280" height="840" alt="Trinity College Dublin’s venue hire and partnerships page with the Campanile in Front Square" loading="lazy" decoding="async">
+                <span>View Venue Hire &amp; Partnerships <span aria-hidden="true">↗</span></span>
+              </a>
+              <a class="page-preview" href="https://www.visittrinity.ie/trinity-trails/trinity-trails-walking-tour/" target="_blank" rel="noreferrer" data-page="Trinity Trails">
+                <img src="assets/work/trinity-trails.jpg" width="1280" height="840" alt="Trinity Trails walking tour page with a language selector and booking options" loading="lazy" decoding="async">
+                <span>Explore the Trinity Trails walking tour <span aria-hidden="true">↗</span></span>
+              </a>
+            </div>
+            <figure class="site-photo">
+              <img src="assets/work/trinity-long-room.jpg" width="1920" height="1920" alt="Trinity’s Long Room with an illuminated moon suspended between the bookshelves" loading="lazy" decoding="async">
+              <figcaption>Long Room photograph by Ste Murray, via Visit Trinity.</figcaption>
+            </figure>
+          </div>
+          <article class="case-copy">
+            <p class="meta">Trinity College Dublin / Web project management / SEO / Content</p>
+            <h3>Visit Trinity</h3>
+            <p class="case-lede">A visitor booking a walking tour and an organiser looking for a conference venue start in the same place. I managed the Visit Trinity website build to give each a clear route to the right part of campus.</p>
+            <dl class="case-details">
+              <div>
+                <dt>Role</dt>
+                <dd>Web Project Manager</dd>
+              </div>
+              <div>
+                <dt>Goal</dt>
+                <dd>Help visitors discover the Book of Kells Experience, book a campus stay or tour, and explore Trinity’s venues for events.</dd>
+              </div>
+              <div>
+                <dt>Contribution</dt>
+                <dd>I managed delivery of the Book of Kells, Stay, Venue Hire &amp; Partnerships and Trinity Trails pages.</dd>
+              </div>
+              <div>
+                <dt>Trinity Trails</dt>
+                <dd>I helped design a solution that automatically translated the walking tour pages into several languages, so international visitors could plan their visit in their own language.</dd>
+              </div>
+              <div>
+                <dt>SEO &amp; content</dt>
+                <dd>I managed SEO and content across the site to attract more visitors through organic search.</dd>
+              </div>
+            </dl>
+            <a class="button primary site-link" href="https://www.visittrinity.ie/" target="_blank" rel="noreferrer">View Trinity website <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+
+        <div class="case-study hennessy-case" id="hennessy" data-industry="Alcohol" data-client="Hennessy" data-cover="assets/foim-collage-red.jpg">
           <div class="case-media hennessy-media">
             <video controls preload="none" playsinline poster="assets/foim-district-cover.jpg">
               <source src="assets/foim-carousel-02.mp4" type="video/mp4">
@@ -216,35 +323,35 @@
               <button class="carousel-button previous" type="button" aria-label="Previous Future of Irish Music video">&lsaquo;</button>
               <div class="carousel-track">
                 <video class="is-active" controls preload="none" playsinline>
-                  <source data-src="assets/foim-carousel-01.mp4" type="video/mp4">
+                  <source src="assets/foim-carousel-01.mp4" type="video/mp4">
                   Your browser does not support the video tag.
                 </video>
                 <video controls preload="none" playsinline>
-                  <source data-src="assets/hennessy-district-compressed.mp4" type="video/mp4">
+                  <source src="assets/hennessy-district-compressed.mp4" type="video/mp4">
                   Your browser does not support the video tag.
                 </video>
                 <video controls preload="none" playsinline>
-                  <source data-src="assets/foim-carousel-03.mp4" type="video/mp4">
+                  <source src="assets/foim-carousel-03.mp4" type="video/mp4">
                   Your browser does not support the video tag.
                 </video>
                 <video controls preload="none" playsinline>
-                  <source data-src="assets/foim-carousel-04.mp4" type="video/mp4">
+                  <source src="assets/foim-carousel-04.mp4" type="video/mp4">
                   Your browser does not support the video tag.
                 </video>
                 <video controls preload="none" playsinline>
-                  <source data-src="assets/foim-carousel-05.mp4" type="video/mp4">
+                  <source src="assets/foim-carousel-05.mp4" type="video/mp4">
                   Your browser does not support the video tag.
                 </video>
                 <video controls preload="none" playsinline>
-                  <source data-src="assets/foim-carousel-06.mp4" type="video/mp4">
+                  <source src="assets/foim-carousel-06.mp4" type="video/mp4">
                   Your browser does not support the video tag.
                 </video>
                 <video controls preload="none" playsinline>
-                  <source data-src="assets/foim-carousel-07.mp4" type="video/mp4">
+                  <source src="assets/foim-carousel-07.mp4" type="video/mp4">
                   Your browser does not support the video tag.
                 </video>
                 <video controls preload="none" playsinline>
-                  <source data-src="assets/foim-carousel-08.mp4" type="video/mp4">
+                  <source src="assets/foim-carousel-08.mp4" type="video/mp4">
                   Your browser does not support the video tag.
                 </video>
               </div>
@@ -293,9 +400,9 @@
           </article>
         </div>
 
-        <div class="case-study hse-case">
+        <div class="case-study hse-case" id="hepatitis-c" data-industry="Healthcare" data-client="HSE Ireland" data-cover="assets/work/hepc.jpg">
           <div class="case-media hse-media">
-            <video controls preload="none" playsinline poster="assets/hse-hepc-carousel-01.jpg">
+            <video controls preload="none" playsinline poster="assets/work/hepc.jpg">
               <source src="assets/hse-hepc-social.mp4" type="video/mp4">
               Your browser does not support the video tag.
             </video>
@@ -341,9 +448,58 @@
           </article>
         </div>
 
-        <div class="case-study cupra-case">
+        <div class="case-study site-study" id="moli" data-industry="Culture &amp; heritage" data-client="MoLI" data-cover="assets/work/moli-gallery.jpg">
+          <div class="case-media site-media">
+            <div class="page-previews">
+              <p class="meta">Current website</p>
+              <div class="page-tabs" role="group" aria-label="Website page previews" hidden></div>
+              <a class="page-preview" href="https://moli.ie/" target="_blank" rel="noreferrer" data-page="Home">
+                <img src="assets/work/moli-home.jpg" width="1280" height="840" alt="MoLI homepage showing the museum buildings on St Stephen’s Green" loading="lazy" decoding="async">
+                <span>Open MoLI page <span aria-hidden="true">↗</span></span>
+              </a>
+              <a class="page-preview" href="https://moli.ie/exhibitions" target="_blank" rel="noreferrer" data-page="Exhibitions">
+                <img src="assets/work/moli-exhibitions.jpg" width="1280" height="840" alt="MoLI’s exhibitions page featuring its immersive installations" loading="lazy" decoding="async">
+                <span>Open Exhibitions page <span aria-hidden="true">↗</span></span>
+              </a>
+              <a class="page-preview" href="https://moli.ie/visit" target="_blank" rel="noreferrer" data-page="Visit">
+                <img src="assets/work/moli-visit.jpg" width="1280" height="840" alt="Visit MoLI page with tickets, tours and exhibition links" loading="lazy" decoding="async">
+                <span>Open Visit page <span aria-hidden="true">↗</span></span>
+              </a>
+            </div>
+            <figure class="site-photo">
+              <img src="assets/work/moli-gallery.jpg" width="2800" height="1400" alt="Visitors exploring the illuminated words in MoLI’s gallery" loading="lazy" decoding="async">
+              <figcaption>Gallery photograph via the Museum of Literature Ireland.</figcaption>
+            </figure>
+          </div>
+          <article class="case-copy">
+            <p class="meta">MoLI / SEO / Content / Web page design</p>
+            <h3>Museum of Literature Ireland</h3>
+            <p class="case-lede">A reader interested in James Joyce and a visitor looking for an exhibition in Dublin might never search for “MoLI”. My job was to help both find the museum.</p>
+            <dl class="case-details">
+              <div>
+                <dt>Role</dt>
+                <dd>SEO, content and web page design</dd>
+              </div>
+              <div>
+                <dt>Goal</dt>
+                <dd>Reach people searching for Irish literature and things to do in Dublin, and bring them to the museum’s website.</dd>
+              </div>
+              <div>
+                <dt>Contribution</dt>
+                <dd>I combined SEO with content and page design. I worked on how the museum described its exhibitions and how each page presented the information people needed to plan a visit.</dd>
+              </div>
+              <div>
+                <dt>Outcome</dt>
+                <dd>The work increased the museum’s visibility in search results and brought more traffic to its website.</dd>
+              </div>
+            </dl>
+            <a class="button primary site-link" href="https://moli.ie/" target="_blank" rel="noreferrer">View MoLI website <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+
+        <div class="case-study cupra-case" id="cupra" data-industry="Automotive" data-client="CUPRA" data-cover="assets/work/cupra.jpg">
           <div class="case-media cupra-media">
-            <video controls preload="none" playsinline>
+            <video controls preload="none" playsinline poster="assets/work/cupra.jpg">
               <source src="assets/cupra-efa-hero.mp4" type="video/mp4">
               Your browser does not support the video tag.
             </video>
@@ -351,15 +507,15 @@
               <button class="carousel-button previous" type="button" aria-label="Previous CUPRA with EFA video">&lsaquo;</button>
               <div class="carousel-track">
                 <video class="is-active" controls preload="none" playsinline>
-                  <source data-src="assets/cupra-efa-carousel-01.mp4" type="video/mp4">
+                  <source src="assets/cupra-efa-carousel-01.mp4" type="video/mp4">
                   Your browser does not support the video tag.
                 </video>
                 <video controls preload="none" playsinline>
-                  <source data-src="assets/cupra-efa-carousel-02.mp4" type="video/mp4">
+                  <source src="assets/cupra-efa-carousel-02.mp4" type="video/mp4">
                   Your browser does not support the video tag.
                 </video>
                 <video controls preload="none" playsinline>
-                  <source data-src="assets/cupra-efa-carousel-03.mp4" type="video/mp4">
+                  <source src="assets/cupra-efa-carousel-03.mp4" type="video/mp4">
                   Your browser does not support the video tag.
                 </video>
               </div>
@@ -407,10 +563,202 @@
             </a>
           </article>
         </div>
-        <div class="more-work" id="more-work">
-        <div class="case-study hiv-case">
+
+        <div class="case-study an-post-case" id="an-post" data-industry="Culture &amp; heritage" data-client="An Post" data-cover="assets/an-post-hero.jpg">
+          <div class="case-media hennessy-media an-post-media">
+            <video controls preload="none" playsinline poster="assets/an-post-hero.jpg" aria-label="Jordan Flores introduces the Bohemian FC signed jersey giveaway">
+              <source src="assets/an-post-hero.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+            <div class="video-carousel an-post-carousel" role="group" aria-label="An Post Send Love films">
+              <button class="carousel-button previous" type="button" aria-label="Previous An Post video">&lsaquo;</button>
+              <div class="carousel-track">
+                <video class="is-active" controls preload="none" playsinline poster="assets/an-post-rashhiiid.jpg" aria-label="RASHHIIID packs a handmade faux fur hat">
+                  <source src="assets/an-post-rashhiiid.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+                <video controls preload="none" playsinline poster="assets/an-post-newdad.jpg" aria-label="NewDad hand-stamp their record sleeves">
+                  <source src="assets/an-post-newdad.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+                <video controls preload="none" playsinline poster="assets/an-post-aches.jpg" aria-label="Aches customises T-shirts in his studio">
+                  <source src="assets/an-post-aches.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+                <video controls preload="none" playsinline poster="assets/an-post-kojaque.jpg" aria-label="Kojaque signs records for fans">
+                  <source src="assets/an-post-kojaque.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+                <video controls preload="none" playsinline poster="assets/an-post-maverick-sabre.jpg" aria-label="Maverick Sabre shares his vinyl test pressings">
+                  <source src="assets/an-post-maverick-sabre.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+                <video controls preload="none" playsinline poster="assets/an-post-bohs.jpg" aria-label="Jordan Flores packs the signed Bohemian FC jerseys">
+                  <source src="assets/an-post-bohs.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+              <button class="carousel-button next" type="button" aria-label="Next An Post video">&rsaquo;</button>
+            </div>
+          </div>
+          <article class="case-copy">
+            <p class="meta">An Post x District / Partnership / Artist liaison / Content promotion</p>
+            <h3>Send Love</h3>
+            <p class="case-lede">A signed Bohs jersey. A vinyl test pressing from Maverick Sabre. A handmade hat by RASHHIIID. For Send Love, An Post and District Magazine invited six collaborators to thank their fans with something only they could send.</p>
+            <dl class="case-details">
+              <div>
+                <dt>Role</dt>
+                <dd>Partnership Manager</dd>
+              </div>
+              <div>
+                <dt>Goal</dt>
+                <dd>Show how a parcel in the post can keep fans connected to the people they support, long after the encore or the final whistle.</dd>
+              </div>
+              <div>
+                <dt>Contribution</dt>
+                <dd>I was the point of contact for the artists and managed the promotion of the campaign content as it went live.</dd>
+              </div>
+              <div>
+                <dt>Activation</dt>
+                <dd>Fans entered giveaways on social media. The follow-up films showed NewDad hand-stamping record sleeves, Aches spray-painting T-shirts and Kojaque signing vinyl before An Post delivered the prizes.</dd>
+              </div>
+            </dl>
+            <a class="feature-preview-link" href="https://districtmagazine.ie/news/an-post-is-connecting-these-irish-artists-to-fans-with-exclusive-merch-care-packages/" target="_blank" rel="noreferrer">
+              <span class="feature-preview-media" aria-hidden="true">
+                <img src="assets/an-post-district.jpg" alt="" width="450" height="800" loading="lazy" decoding="async">
+              </span>
+              <span class="feature-preview-copy">
+                <span class="feature-preview-kicker">Read the District feature</span>
+                <strong>Inside Send Love</strong>
+                <span>Meet the artists, designer and football club behind the care packages.</span>
+              </span>
+              <span class="feature-preview-arrow" aria-hidden="true">↗</span>
+            </a>
+            <div class="results-panel" aria-label="An Post campaign results">
+              <div><strong>10M+</strong><span>Campaign views</span></div>
+              <div><strong>6</strong><span>Collaborators</span></div>
+            </div>
+            <p class="results-note">Source: <a href="https://www.linkedin.com/posts/an-post_sendlove-activity-7196214863243735043-hP7X" target="_blank" rel="noreferrer">An Post’s campaign recap</a></p>
+          </article>
+        </div>
+
+        <div class="case-study site-study" id="national-archives" data-industry="Culture &amp; heritage" data-client="National Archives of Ireland" data-cover="assets/work/archives-cover.jpg">
+          <div class="case-media site-media">
+            <div class="page-previews">
+              <p class="meta">Current website</p>
+              <div class="page-tabs" role="group" aria-label="National Archives website previews" hidden></div>
+              <a class="page-preview" href="https://nationalarchives.ie/" target="_blank" rel="noreferrer" data-page="Home">
+                <img src="assets/work/archives-home.jpg" width="1280" height="840" alt="The National Archives homepage featuring The Story of Us, Census 1926" loading="lazy" decoding="async">
+                <span>Open National Archives website <span aria-hidden="true">↗</span></span>
+              </a>
+              <a class="page-preview" href="https://nationalarchives.ie/collections/" target="_blank" rel="noreferrer" data-page="Collections">
+                <img src="assets/work/archives-collections.jpg" width="1280" height="840" alt="Search the collections page with a photograph of the card index" loading="lazy" decoding="async">
+                <span>Explore the collections <span aria-hidden="true">↗</span></span>
+              </a>
+              <a class="page-preview" href="https://nationalarchives.ie/collections/search-the-1926-census/" target="_blank" rel="noreferrer" data-page="Census 1926">
+                <img src="assets/work/archives-census.jpg" width="1280" height="840" alt="Census search by name, county and street alongside the interactive map of Ireland" loading="lazy" decoding="async">
+                <span>Search the 1926 Census <span aria-hidden="true">↗</span></span>
+              </a>
+            </div>
+            <figure class="site-photo">
+              <img src="assets/work/archives-record.jpg" width="1080" height="1350" alt="An original census return being handled during digitisation" loading="lazy" decoding="async">
+              <figcaption>National Archives of Ireland. Images via <a href="https://ebowdigital.com/work/national-archives-of-ireland-census-1926/" target="_blank" rel="noreferrer">Ebow Digital</a>.</figcaption>
+            </figure>
+          </div>
+          <article class="case-copy">
+            <p class="meta">National Archives of Ireland / Web project management</p>
+            <h3>The National Archives &amp; Census 1926</h3>
+            <p class="case-lede">Who lived on your street a hundred years ago? For the National Archives of Ireland, I managed the main website build and the launch of the 1926 Census online.</p>
+            <dl class="case-details">
+              <div>
+                <dt>Role</dt>
+                <dd>Web Project Manager</dd>
+              </div>
+              <div>
+                <dt>Website</dt>
+                <dd>I coordinated delivery of the main site, bringing the collections, research guides and reading room information together so visitors could start their research online or plan a visit.</dd>
+              </div>
+              <div>
+                <dt>Census 1926</dt>
+                <dd>I managed the web project through to the public release on 18 April 2026, exactly a century after census night. The team had a fixed launch date and an audience ranging from first-time visitors to professional genealogists.</dd>
+              </div>
+              <div>
+                <dt>Outcome</dt>
+                <dd>People can search by name or address, explore the map and see the original household returns in the context of their local community.</dd>
+              </div>
+            </dl>
+            <a class="button primary site-link" href="https://nationalarchives.ie/collections/search-the-1926-census/" target="_blank" rel="noreferrer">Explore Census 1926 <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+
+        <div class="case-study film-study" id="laya" data-industry="Healthcare" data-client="Laya Healthcare" data-cover="assets/work/laya-driven.jpg">
+          <div class="case-media film-media">
+            <div class="film-screen">
+              <a class="film-poster" href="https://www.youtube.com/watch?v=ZPGt7tw1ZwA" target="_blank" rel="noreferrer" aria-label="Watch Driven with Johnny Sexton and Richie Sadlier on YouTube">
+                <img src="assets/work/laya-driven.jpg" width="1024" height="684" alt="" loading="lazy" decoding="async">
+                <span class="video-play-overlay" aria-hidden="true"><span></span></span>
+              </a>
+            </div>
+            <div class="film-caption">
+              <strong aria-live="polite">01 / Richie Sadlier</strong>
+              <a href="https://www.youtube.com/watch?v=ZPGt7tw1ZwA" target="_blank" rel="noreferrer">YouTube <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="episode-list" role="group" aria-label="Driven episodes">
+              <a href="https://www.youtube.com/watch?v=ZPGt7tw1ZwA" target="_blank" rel="noreferrer">
+                <img src="assets/work/driven-01.jpg" width="480" height="360" alt="" loading="lazy" decoding="async">
+                <span>01</span> Richie Sadlier
+              </a>
+              <a href="https://www.youtube.com/watch?v=6pVvTQfK_RA" target="_blank" rel="noreferrer">
+                <img src="assets/work/driven-02.jpg" width="480" height="360" alt="" loading="lazy" decoding="async">
+                <span>02</span> Leona Maguire
+              </a>
+              <a href="https://www.youtube.com/watch?v=npmCeos9tvs" target="_blank" rel="noreferrer">
+                <img src="assets/work/driven-03.jpg" width="480" height="360" alt="" loading="lazy" decoding="async">
+                <span>03</span> Henry Shefflin
+              </a>
+              <a href="https://www.youtube.com/watch?v=hCpbZNjKQs0" target="_blank" rel="noreferrer">
+                <img src="assets/work/driven-04.jpg" width="480" height="360" alt="" loading="lazy" decoding="async">
+                <span>04</span> Cora Staunton
+              </a>
+              <a href="https://www.youtube.com/watch?v=d-W4W85fwaE" target="_blank" rel="noreferrer">
+                <img src="assets/work/driven-05.jpg" width="480" height="360" alt="" loading="lazy" decoding="async">
+                <span>05</span> Mark Sexton
+              </a>
+            </div>
+            <p class="film-credit">Series by Laya Healthcare. Campaign photography via <a href="https://www.adworld.ie/2023/09/22/johnny-sexton-drives-the-conversation-in-new-laya-video-series/" target="_blank" rel="noreferrer">Adworld</a>.</p>
+          </div>
+          <article class="case-copy">
+            <p class="meta">Laya Healthcare / Production / Social publishing</p>
+            <h3>Driven with Johnny Sexton</h3>
+            <p class="case-lede">Where does the confidence to take the deciding kick come from? In Laya Healthcare’s five-part series, Richie Sadlier sat down with Johnny Sexton to talk about the doubts and decisions behind a career in sport.</p>
+            <dl class="case-details">
+              <div>
+                <dt>Role</dt>
+                <dd>Production support and campaign publishing</dd>
+              </div>
+              <div>
+                <dt>The series</dt>
+                <dd>Leona Maguire, Henry Shefflin and Cora Staunton brought perspectives from golf, hurling and football. Johnny’s brother Mark joined him for the final conversation.</dd>
+              </div>
+              <div>
+                <dt>Contribution</dt>
+                <dd>I helped produce the shoot and organised the publishing schedule for the episodes and supporting campaign content, coordinating what went out and when.</dd>
+              </div>
+              <div>
+                <dt>Launch</dt>
+                <dd>The series ran during the 2023 Rugby World Cup. A <a href="https://www.layahealthcare.ie/driven-competition/" target="_blank" rel="noreferrer">competition</a> gave fans the chance to go to the semi-finals in France.</dd>
+              </div>
+            </dl>
+            <div class="film-links">
+              <a class="button primary" href="https://www.youtube.com/playlist?list=PLfWnePdzaUcGWPy6-3WOA9WVC5EMMozw3" target="_blank" rel="noreferrer">Full playlist <span aria-hidden="true">↗</span></a>
+              <a href="https://sponsorship.org/introducing-driven-laya-healthcares-multifaceted-campaign-with-rugby-legend-johnny-sexton/" target="_blank" rel="noreferrer">Campaign overview <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+
+        <div class="case-study hiv-case" id="hiv" data-industry="Healthcare" data-client="HSE Ireland" data-cover="assets/work/hiv.jpg">
           <div class="case-media embed-media">
-            <video class="featured-video" controls preload="none" playsinline>
+            <video class="featured-video" controls preload="none" playsinline poster="assets/work/hiv.jpg">
               <source src="assets/hse-hiv-organic.mp4" type="video/mp4">
               Your browser does not support the video tag.
             </video>
@@ -418,7 +766,7 @@
               <button class="carousel-button previous" type="button" aria-label="Previous HIV video">&lsaquo;</button>
               <div class="carousel-track">
                 <video class="is-active" controls preload="none" playsinline>
-                  <source data-src="assets/hse-hiv-phase2-ad04.mp4" type="video/mp4">
+                  <source src="assets/hse-hiv-phase2-ad04.mp4" type="video/mp4">
                   Your browser does not support the video tag.
                 </video>
               </div>
@@ -460,7 +808,49 @@
           </article>
         </div>
 
-        <div class="case-study drugs-case">
+        <div class="case-study film-study" id="novartis" data-industry="Healthcare" data-client="Novartis" data-cover="assets/work/novartis-amblyotech.jpg">
+          <div class="case-media film-media">
+            <div class="film-screen">
+              <a class="film-poster" href="https://www.youtube.com/watch?v=EHDSxadw_Pw" target="_blank" rel="noreferrer" aria-label="Watch Ubisoft’s Dig Rush explainer on YouTube">
+                <img src="assets/work/novartis-dig-rush.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async">
+                <span class="video-play-overlay" aria-hidden="true"><span></span></span>
+              </a>
+            </div>
+            <div class="film-caption">
+              <strong aria-live="polite">Dig Rush / Ubisoft</strong>
+              <a href="https://www.youtube.com/watch?v=EHDSxadw_Pw" target="_blank" rel="noreferrer">YouTube <span aria-hidden="true">↗</span></a>
+            </div>
+            <figure class="site-photo">
+              <img src="assets/work/novartis-amblyotech.jpg" width="800" height="478" alt="Player using a tablet and 3D glasses with the Amblyotech app" loading="lazy" decoding="async">
+              <figcaption>Image: Novartis, via <a href="https://www.fiercebiotech.com/medtech/novartis-ventures-again-into-digital-therapeutics-lazy-eye-video-game-buy-and" target="_blank" rel="noreferrer">Fierce Biotech</a>.</figcaption>
+            </figure>
+          </div>
+          <article class="case-copy">
+            <p class="meta">Novartis / Digital health / App development / Localisation</p>
+            <h3>Amblyotech</h3>
+            <p class="case-lede">In Dig Rush, each eye sees a different part of the game. A tablet and 3D glasses bring those parts together. My role was to deliver the app for the Novartis amblyopia programme.</p>
+            <dl class="case-details">
+              <div>
+                <dt>Role</dt>
+                <dd>Project Manager</dd>
+              </div>
+              <div>
+                <dt>Programme</dt>
+                <dd>Novartis worked with Ubisoft and McGill University to explore how digital games could help people with amblyopia, also known as lazy eye, use both eyes together.</dd>
+              </div>
+              <div>
+                <dt>Contribution</dt>
+                <dd>I managed development of the app through to delivery and coordinated its translation into 20 languages.</dd>
+              </div>
+            </dl>
+            <div class="results-panel language-result" aria-label="App localisation">
+              <div><strong>20</strong><span>Languages</span></div>
+            </div>
+            <a class="button primary site-link" href="https://www.fiercebiotech.com/medtech/novartis-ventures-again-into-digital-therapeutics-lazy-eye-video-game-buy-and" target="_blank" rel="noreferrer">Read the Fierce Biotech article <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+
+        <div class="case-study drugs-case" id="drugs" data-industry="Healthcare" data-client="HSE Ireland" data-cover="assets/hse-drugs-01.jpg">
           <div class="case-media drugs-media">
             <video controls preload="none" playsinline poster="assets/hse-drugs-01.jpg">
               <source src="assets/hse-drugs-video.mp4" type="video/mp4">
@@ -509,9 +899,9 @@
           </article>
         </div>
 
-        <div class="case-study jack-case">
+        <div class="case-study jack-case" id="jack-daniels" data-industry="Alcohol" data-client="Jack Daniel’s" data-cover="assets/work/jack.jpg">
           <div class="case-media hennessy-media jack-media">
-            <video controls preload="none" playsinline>
+            <video controls preload="none" playsinline poster="assets/work/jack.jpg">
               <source src="assets/jack-daniels-district.mp4" type="video/mp4">
               Your browser does not support the video tag.
             </video>
@@ -519,23 +909,23 @@
               <button class="carousel-button previous" type="button" aria-label="Previous Jack Daniel's video">&lsaquo;</button>
               <div class="carousel-track">
                 <video class="is-active" controls preload="none" playsinline poster="assets/jack-daniels-poster.jpg">
-                  <source data-src="assets/jack-daniels-district.mp4" type="video/mp4">
+                  <source src="assets/jack-daniels-district.mp4" type="video/mp4">
                   Your browser does not support the video tag.
                 </video>
                 <video controls preload="none" playsinline>
-                  <source data-src="assets/jack-carousel-01.mp4" type="video/mp4">
+                  <source src="assets/jack-carousel-01.mp4" type="video/mp4">
                   Your browser does not support the video tag.
                 </video>
                 <video controls preload="none" playsinline>
-                  <source data-src="assets/jack-carousel-02.mp4" type="video/mp4">
+                  <source src="assets/jack-carousel-02.mp4" type="video/mp4">
                   Your browser does not support the video tag.
                 </video>
                 <video controls preload="none" playsinline>
-                  <source data-src="assets/jack-carousel-03.mp4" type="video/mp4">
+                  <source src="assets/jack-carousel-03.mp4" type="video/mp4">
                   Your browser does not support the video tag.
                 </video>
                 <video controls preload="none" playsinline>
-                  <source data-src="assets/jack-carousel-04.mp4" type="video/mp4">
+                  <source src="assets/jack-carousel-04.mp4" type="video/mp4">
                   Your browser does not support the video tag.
                 </video>
               </div>
@@ -585,13 +975,7 @@
             </div>
           </article>
         </div>
-
-
         </div>
-        <div class="more-work-control" hidden>
-          <button class="button secondary more-work-toggle" type="button" aria-expanded="true" aria-controls="more-work">View more work</button>
-        </div>
-
       </section>
 
       <section class="contact-section" id="contact" aria-labelledby="contact-title">
@@ -622,20 +1006,76 @@
       const allVideos = () => Array.from(document.querySelectorAll("video"));
 
       const loadVideo = (video) => {
-        if (!video || video.dataset.loaded === "true") return;
+        // Leave native sources alone so preload="none" can keep poster frames lightweight.
+        if (!video.querySelector("source[data-src]")) return;
         video.querySelectorAll("source[data-src]").forEach((source) => {
           source.src = source.dataset.src;
           source.removeAttribute("data-src");
         });
-        video.dataset.loaded = "true";
         video.load();
       };
 
+      let stopFilm = null;
       const pauseOtherVideos = (activeVideo) => {
+        stopFilm?.();
         allVideos().forEach((video) => {
           if (video !== activeVideo) video.pause();
         });
       };
+
+      // YouTube needs an HTTP referrer. Local files and no-JS visits keep the direct links.
+      if (location.protocol === "https:" || location.protocol === "http:") {
+        document.querySelectorAll(".film-media").forEach((media) => {
+          const screen = media.querySelector(".film-screen");
+          const poster = screen.querySelector(".film-poster");
+          const caption = media.querySelector(".film-caption strong");
+          const watch = media.querySelector(".film-caption a");
+          const episodes = Array.from(media.querySelectorAll(".episode-list a"));
+          const title = media.closest(".case-study").querySelector("h3").textContent;
+
+          function selectEpisode(link) {
+            episodes.forEach((episode) => {
+              if (episode === link) episode.setAttribute("aria-current", "true");
+              else episode.removeAttribute("aria-current");
+            });
+            caption.textContent = link.textContent.trim().replace(/^(\d+)\s+/, "$1 / ");
+            watch.href = link.href;
+          }
+
+          function playFilm(link) {
+            const id = new URL(link.href).searchParams.get("v");
+            pauseOtherVideos();
+            if (episodes.length) selectEpisode(link);
+            const player = document.createElement("iframe");
+            player.title = title + ": " + caption.textContent;
+            player.referrerPolicy = "strict-origin-when-cross-origin";
+            player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+            player.allowFullscreen = true;
+            player.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&playsinline=1&rel=0";
+            poster.hidden = true;
+            screen.append(player);
+            stopFilm = () => {
+              player.remove();
+              poster.hidden = false;
+              if (episodes.length) selectEpisode(episodes[0]);
+              stopFilm = null;
+            };
+            player.focus({ preventScroll: true });
+            screen.scrollIntoView({ block: "nearest", behavior: "instant" });
+          }
+
+          if (episodes.length) selectEpisode(episodes[0]);
+          [poster, ...episodes].forEach((link) => {
+            link.removeAttribute("target");
+            if (link === poster) link.setAttribute("aria-label", "Play " + title);
+            link.addEventListener("click", (event) => {
+              if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              playFilm(link === poster && episodes.length ? episodes[0] : link);
+            });
+          });
+        });
+      }
 
       const lazyVideoObserver = "IntersectionObserver" in window
         ? new IntersectionObserver((entries) => {
@@ -649,12 +1089,27 @@
         : null;
 
       document.querySelectorAll("video").forEach((video) => {
+        // Native sources make each film playable without JS. Defer carousel films until needed.
+        if (lazyVideoObserver && video.closest(".video-carousel")) {
+          const source = video.querySelector("source[src]");
+          if (source) {
+            source.dataset.src = source.getAttribute("src");
+            source.removeAttribute("src");
+          }
+        }
         if (lazyVideoObserver && video.querySelector("source[data-src]")) {
-          lazyVideoObserver.observe(video);
+          if (!video.closest(".video-carousel") || video.classList.contains("is-active")) {
+            lazyVideoObserver.observe(video);
+          }
         } else {
           loadVideo(video);
         }
 
+        if (video.controls && !video.getAttribute("aria-label")) {
+          const study = video.closest(".case-study");
+          const number = Array.from(study.querySelectorAll("video[controls]")).indexOf(video) + 1;
+          video.setAttribute("aria-label", study.querySelector("h3").textContent + ", film " + number);
+        }
         video.addEventListener("focus", () => loadVideo(video));
         video.addEventListener("pointerenter", () => loadVideo(video));
         video.addEventListener("play", () => pauseOtherVideos(video));
@@ -676,7 +1131,7 @@
         const overlay = document.createElement("button");
         overlay.className = "video-play-overlay";
         overlay.type = "button";
-        overlay.setAttribute("aria-label", "Play video");
+        overlay.setAttribute("aria-label", "Play " + (video.getAttribute("aria-label") || "video"));
         overlay.innerHTML = "<span></span>";
         frame.appendChild(overlay);
 
@@ -685,11 +1140,11 @@
           video.play().catch(() => {});
         });
 
-        video.addEventListener("play", () => overlay.classList.add("is-hidden"));
-        video.addEventListener("pause", () => {
-          if (!video.ended) overlay.classList.remove("is-hidden");
+        video.addEventListener("play", () => {
+          if (document.activeElement === overlay) video.focus({ preventScroll: true });
+          overlay.hidden = true;
         });
-        video.addEventListener("ended", () => overlay.classList.remove("is-hidden"));
+        video.addEventListener("pause", () => { overlay.hidden = false; });
       });
 
       document.querySelectorAll(".creative-carousel, .video-carousel").forEach((carousel) => {
@@ -717,34 +1172,196 @@
         next.addEventListener("click", () => showSlide(current + 1));
       });
 
-      const moreWork = document.querySelector("#more-work");
-      const moreWorkControl = document.querySelector(".more-work-control");
-      const moreWorkToggle = document.querySelector(".more-work-toggle");
+      // Keep the full set of studies in the document for readers without JavaScript.
+      const library = document.querySelector("#case-library");
+      const workBrowser = document.querySelector("#work-browser");
+      const viewer = document.querySelector(".work-dialog");
 
-      if (moreWork && moreWorkControl && moreWorkToggle) {
-        moreWork.hidden = true;
-        moreWorkControl.hidden = false;
-        moreWorkToggle.setAttribute("aria-expanded", "false");
+      if (typeof viewer.showModal === "function") {
+        const grid = workBrowser.querySelector(".project-grid");
+        const template = document.querySelector("#project-link");
+        const filters = Array.from(workBrowser.querySelectorAll(".industry-filters button"));
+        const picker = viewer.querySelector(".project-category select");
+        const previous = viewer.querySelector(".project-prev");
+        const next = viewer.querySelector(".project-next");
+        const close = viewer.querySelector(".project-close");
+        const projects = Array.from(library.querySelectorAll(".case-study"), (study) => {
+          const { client, industry, cover } = study.dataset;
+          const heading = study.querySelector("h3");
+          heading.id = study.id + "-title";
+          const link = template.content.firstElementChild.cloneNode(true);
+          link.href = "#" + study.id;
+          link.dataset.project = study.id;
+          link.querySelector("img").src = cover;
+          link.querySelector(".project-client").textContent = client + " / " + industry;
+          link.querySelector(".project-title").textContent = heading.textContent;
+          link.querySelector(".project-intro").textContent = study.querySelector(".case-lede").textContent;
+          return { study, industry, heading, link };
+        });
+        let activeFilter = filters[0];
+        let selection = projects;
+        let current = null;
 
-        moreWorkToggle.addEventListener("click", () => {
-          const shouldOpen = moreWork.hidden;
-          moreWork.hidden = !shouldOpen;
-          moreWorkToggle.setAttribute("aria-expanded", String(shouldOpen));
-          moreWorkToggle.textContent = shouldOpen ? "Show less work" : "View more work";
+        function filterWork(button) {
+          activeFilter.setAttribute("aria-pressed", "false");
+          activeFilter = button;
+          activeFilter.setAttribute("aria-pressed", "true");
+          picker.value = button.dataset.industry;
+          viewer.querySelector(".project-category span").textContent = button.dataset.industry;
+          selection = projects.filter(({ industry }) => button === filters[0] || industry === button.dataset.industry);
+          grid.replaceChildren(...selection.map(({ link }) => link));
+          grid.classList.toggle("mixed-layout", selection.length >= 7 && selection.length % 3 === 1);
+          grid.classList.toggle("wide-pair", selection.length % 3 === 2);
+          const label = selection.length === 1 ? "project" : "projects";
+          document.querySelector("#work-status").textContent = button.dataset.industry + ": " + selection.length + " " + label;
+        }
 
-          if (shouldOpen) {
-            moreWork.querySelectorAll("video").forEach(loadVideo);
+        filters.forEach((button, index) => {
+          const industry = button.textContent;
+          button.dataset.industry = industry;
+          picker.add(new Option(industry, industry));
+          const total = index === 0 ? projects.length : projects.filter((item) => item.industry === industry).length;
+          const count = document.createElement("sup");
+          count.textContent = total;
+          button.append(count);
+          button.setAttribute("aria-label", industry + ", " + total + (total === 1 ? " project" : " projects"));
+          button.addEventListener("click", () => filterWork(button));
+          button.addEventListener("keydown", (event) => {
+            if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+            if (event.altKey || event.ctrlKey || event.metaKey) return;
+            event.preventDefault();
+            const step = event.key === "ArrowRight" ? 1 : -1;
+            const target = filters[(index + step + filters.length) % filters.length];
+            target.focus();
+            filterWork(target);
+          });
+        });
+
+        function showProject(project) {
+          if (!selection.includes(project)) filterWork(filters[0]);
+          if (current) current.study.hidden = true;
+          pauseOtherVideos();
+          current = project;
+          project.study.hidden = false;
+          const position = (selection.indexOf(project) + 1) + " / " + selection.length;
+          viewer.querySelector(".project-counter").textContent = position;
+          previous.hidden = next.hidden = selection.length === 1;
+          viewer.setAttribute("aria-labelledby", project.heading.id);
+          if (!viewer.open) viewer.showModal();
+          viewer.scrollTop = 0;
+          viewer.querySelector("#study-status").textContent = project.heading.textContent + ", " + position;
+        }
+
+        function stepProject(step) {
+          if (!current || selection.length < 2) return;
+          const index = (selection.indexOf(current) + step + selection.length) % selection.length;
+          showProject(selection[index]);
+          history.replaceState(history.state, "", current.link.hash);
+        }
+
+        // A single history entry keeps Back tied to the grid, even after several projects.
+        function syncLocation() {
+          const project = projects.find(({ link }) => link.hash === location.hash);
+          if (project) {
+            showProject(project);
+          } else if (viewer.open) {
+            pauseOtherVideos();
+            current.study.hidden = true;
+            viewer.close();
+            current = null;
+            // An industry change can replace the grid link that originally had focus.
+            if (!grid.contains(document.activeElement)) {
+              activeFilter.focus({ preventScroll: true });
+              document.querySelector("#work").scrollIntoView({ behavior: "instant" });
+            }
+          }
+        }
+
+        function returnToWork() {
+          if (history.state?.fromWork) {
+            history.back();
           } else {
-            moreWork.querySelectorAll("video").forEach((video) => video.pause());
-            moreWorkToggle.scrollIntoView({
-              block: "center",
-              behavior: reduceMotion.matches ? "auto" : "smooth"
-            });
+            history.replaceState(null, "", "#work");
+            syncLocation();
+          }
+        }
+
+        grid.addEventListener("click", (event) => {
+          const link = event.target.closest(".project-link");
+          if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+          event.preventDefault();
+          history.pushState({ fromWork: true }, "", link.hash);
+          syncLocation();
+        });
+        picker.addEventListener("change", () => {
+          filterWork(filters[picker.selectedIndex]);
+          showProject(selection[0]);
+          history.replaceState(history.state, "", current.link.hash);
+        });
+        previous.addEventListener("click", () => stepProject(-1));
+        next.addEventListener("click", () => stepProject(1));
+        close.addEventListener("click", returnToWork);
+        viewer.addEventListener("cancel", (event) => {
+          event.preventDefault();
+          returnToWork();
+        });
+        viewer.addEventListener("keydown", (event) => {
+          if (selection.length < 2 || event.altKey || event.ctrlKey || event.metaKey) return;
+          if (event.target.closest("select, video, .carousel-track, .carousel-button, .page-tabs, .film-media")) return;
+          if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+            event.preventDefault();
+            stepProject(event.key === "ArrowRight" ? 1 : -1);
           }
         });
+        // Leave browser edge gestures, media controls and vertical scrolling alone.
+        let swipeStart = null;
+        viewer.addEventListener("touchstart", (event) => {
+          swipeStart = null;
+          if (selection.length < 2 || event.touches.length !== 1) return;
+          if (event.target.closest("button, a, select, video, .project-bar, .carousel-track")) return;
+          const { clientX, clientY } = event.touches[0];
+          if (clientX > 28 && clientX < viewer.clientWidth - 28) swipeStart = { clientX, clientY };
+        }, { passive: true });
+
+        viewer.addEventListener("touchend", (event) => {
+          if (!swipeStart) return;
+          const dx = event.changedTouches[0].clientX - swipeStart.clientX;
+          const dy = event.changedTouches[0].clientY - swipeStart.clientY;
+          swipeStart = null;
+          if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 2 && !window.getSelection().toString()) {
+            stepProject(dx < 0 ? 1 : -1);
+          }
+        }, { passive: true });
+
+        window.addEventListener("hashchange", syncLocation);
+        filterWork(activeFilter);
+        viewer.append(library);
+        projects.forEach(({ study }) => { study.hidden = true; });
+        workBrowser.hidden = false;
+        syncLocation();
       }
 
-      const revealTargets = document.querySelectorAll(".section-heading, .case-study, .approach-grid > div, .contact-section");
+      document.querySelectorAll(".page-previews").forEach((group) => {
+        const tabs = group.querySelector(".page-tabs");
+        const pages = Array.from(group.querySelectorAll(".page-preview"));
+        const selectPage = (index) => {
+          pages.forEach((page, i) => {
+            page.hidden = i !== index;
+            tabs.children[i].setAttribute("aria-pressed", String(i === index));
+          });
+        };
+        pages.forEach((page, i) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = page.dataset.page;
+          button.addEventListener("click", () => selectPage(i));
+          tabs.append(button);
+        });
+        tabs.hidden = false;
+        selectPage(0);
+      });
+
+      const revealTargets = document.querySelectorAll(".section-heading, .approach-grid > div, .contact-section");
       revealTargets.forEach((target) => target.classList.add("scroll-reveal"));
 
       const animateNumber = (el) => {
@@ -808,7 +1425,8 @@
           entries.forEach((entry) => {
             const video = entry.target.querySelector("video");
             if (!video) return;
-            if (entry.isIntersecting && !reduceMotion.matches) {
+            const filmPlaying = stopFilm || allVideos().some((film) => !film.paused && !film.matches("[data-preview-video]"));
+            if (entry.isIntersecting && !reduceMotion.matches && !filmPlaying) {
               loadVideo(video);
               video.play().catch(() => {});
             } else {
