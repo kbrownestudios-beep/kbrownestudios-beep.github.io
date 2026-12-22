@@ -2044,7 +2044,8 @@ html:not(.js) .case-study .carousel-track > * {
   font-weight: 650;
 }
 
-.industry-filters sup {
+.industry-filters sup,
+.earlier-work sup {
   display: inline-block;
   margin-left: .35rem;
   font-size: .68rem;
@@ -2163,7 +2164,76 @@ html:not(.js) .case-study .carousel-track > * {
   grid-column: span 3;
 }
 
-.project-link:only-child {
+/* Secondary index for earlier live work. */
+.earlier-work {
+  margin-top: 3rem;
+  border-block: 1px solid #373531;
+}
+
+.earlier-work summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.25rem;
+  font-size: 1.25rem;
+  font-weight: 750;
+  list-style: none;
+  cursor: pointer;
+}
+
+.earlier-work summary::-webkit-details-marker {
+  display: none;
+}
+
+.earlier-work summary:is(:hover, :focus-visible),
+.earlier-work sup,
+.earlier-work summary .work-icon {
+  color: var(--accent);
+}
+
+.earlier-work summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.earlier-work[open] summary .work-icon {
+  transform: rotate(180deg);
+}
+
+.activation-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2rem;
+}
+
+.activation-list .project-link {
+  grid-column: auto;
+  display: grid;
+  grid-template-columns: min(25%, 124px) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.activation-list .project-label {
+  align-items: center;
+  margin: 0;
+  gap: .3rem .5rem;
+}
+
+.activation-list .project-title {
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+}
+
+.activation-list .work-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.project-grid .project-link:only-child {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: 1.2fr 1fr;
@@ -2171,11 +2241,11 @@ html:not(.js) .case-study .carousel-track > * {
   gap: 3rem;
 }
 
-.project-link:only-child .project-intro {
+.project-grid .project-link:only-child .project-intro {
   display: block;
 }
 
-.project-link:only-child .project-title {
+.project-grid .project-link:only-child .project-title {
   font-size: 2.25rem;
 }
 
@@ -2646,6 +2716,46 @@ html:has(.work-dialog[open]) {
   line-height: 1.5;
 }
 
+.case-study .film-media .activation-gallery {
+  width: 100%;
+  background: transparent;
+  border: none;
+}
+
+.activation-gallery .carousel-track {
+  aspect-ratio: 3 / 2;
+}
+
+.activation-gallery .carousel-track img {
+  object-fit: contain;
+}
+
+.activation-results {
+  margin-top: 1.5rem;
+}
+
+.activation-results:has(> :nth-child(3):last-child) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.activation-quote {
+  margin: 1.5rem 0 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--accent);
+  line-height: 1.5;
+}
+
+.activation-quote p {
+  margin-bottom: .5rem;
+  font-size: 1.1rem;
+  font-weight: 650;
+}
+
+.activation-quote footer {
+  color: var(--charcoal);
+  font-size: .85rem;
+}
+
 .language-result {
   grid-template-columns: 1fr;
   margin-top: 1.5rem;
@@ -2877,6 +2987,22 @@ html:has(.work-dialog[open]) {
     margin-top: 1.5rem;
   }
 
+  .earlier-work {
+    margin-top: 2rem;
+  }
+
+  .activation-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .activation-list .project-client {
+    font-size: .7rem;
+  }
+
+  .activation-list .project-title {
+    font-size: 1rem;
+  }
+
   .project-title {
     font-size: 1.35rem;
   }
@@ -3039,6 +3165,10 @@ html:has(.work-dialog[open]) {
 }
 
 @media (max-width: 500px) {
+  .activation-results:has(> :nth-child(3):last-child) {
+    grid-template-columns: 1fr;
+  }
+
   .case-study :is(.tayto-results, .bowelscreen-results) {
     grid-template-columns: 1fr;
   }
