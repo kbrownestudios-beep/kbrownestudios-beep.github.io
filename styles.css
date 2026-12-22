@@ -697,7 +697,8 @@ video:focus-visible {
   background: #43d5b0;
 }
 
-.tayto-results {
+.tayto-results,
+.bowelscreen-results {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin-top: 1.5rem;
   border: 1px solid var(--line);
@@ -2102,6 +2103,7 @@ html:not(.js) .case-study .carousel-track > * {
 /* Focal points of the portrait film stills in landscape crops. */
 [data-project="tayto"] img { object-position: 50% 25%; }
 [data-project="hennessy"] img { object-position: 50% 12%; }
+[data-project="bowelscreen"] img { object-position: 50% 87%; }
 [data-project="hepatitis-c"] img { object-position: 50% 100%; }
 [data-project="cupra"] img { object-position: 50% 49%; }
 [data-project="an-post"] img { object-position: 50% 16%; }
@@ -2330,7 +2332,7 @@ html:has(.work-dialog[open]) {
   overflow: visible;
 }
 
-.case-study:is(.hiv-case, .drugs-case) .case-media > :is(.video-frame, video) {
+.case-study:is(.hiv-case, .drugs-case, .bowelscreen-case) .case-media > :is(.video-frame, video) {
   width: min(100%, 490px);
   aspect-ratio: 4 / 5;
 }
@@ -2350,8 +2352,59 @@ html:has(.work-dialog[open]) {
   width: min(100%, 300px);
 }
 
-.case-study:not(.hiv-case, .jack-case) .video-carousel .carousel-track {
+.case-study:not(.hiv-case, .jack-case, .bowelscreen-case) .video-carousel .carousel-track {
   aspect-ratio: 9 / 16;
+}
+
+/* Keep the play control and carousel navigation clear of the ad copy. */
+.bowelscreen-case .video-play-overlay {
+  left: 25%;
+  top: 72%;
+}
+
+.bowelscreen-case .video-carousel {
+  background: transparent;
+}
+
+.carousel-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: .75rem;
+}
+
+.carousel-controls .carousel-button {
+  position: static;
+  transform: none;
+}
+
+.carousel-count {
+  color: var(--charcoal);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.bowelscreen-results small {
+  line-height: 1.25rem;
+  font-weight: 750;
+}
+
+/* Reserve space for the qualifier above the clicks figure when stats sit side by side. */
+@media (min-width: 501px) {
+  .bowelscreen-results > div {
+    display: grid;
+    grid-template-rows: 1.25rem auto auto;
+    align-content: center;
+  }
+
+  .bowelscreen-results strong {
+    grid-row: 2;
+  }
+
+  .bowelscreen-results span {
+    grid-row: 3;
+  }
 }
 
 .case-study .case-copy {
@@ -2382,6 +2435,76 @@ html:has(.work-dialog[open]) {
 
 .case-study .results-panel strong {
   font-size: 2rem;
+}
+
+.award-plaque {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 1.5rem 0 0;
+  padding: 1.25rem 1.5rem;
+  color: var(--accent);
+  text-decoration: none;
+  background: #12100b;
+  border: 1px solid #aa873a;
+  outline: 1px solid #514122;
+  outline-offset: -6px;
+}
+
+.award-plaque:is(:hover, :focus-visible) {
+  border-color: var(--accent);
+  background: #201b0e;
+}
+
+.award-plaque:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.award-seal {
+  position: relative;
+  display: grid;
+  align-content: center;
+  width: 10em;
+  aspect-ratio: 180 / 110;
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: 850;
+  font-size: .9rem;
+}
+
+.award-seal svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+
+.award-seal strong {
+  font-size: 1.65em;
+  line-height: 1;
+}
+
+.award-details {
+  display: grid;
+  gap: .25rem;
+  padding-left: 1.25rem;
+  border-left: 1px solid #514122;
+  color: var(--charcoal);
+  font-size: .9rem;
+}
+
+.award-details span {
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.award-details strong {
+  color: var(--ink);
+  font-size: 1.75rem;
+  line-height: 1.1;
 }
 
 .case-study .feature-preview-copy {
@@ -2701,8 +2824,21 @@ html:has(.work-dialog[open]) {
     gap: .45rem;
   }
 
-  .case-study .tayto-results > div {
+  .case-study :is(.tayto-results, .bowelscreen-results) > div {
     padding: .75rem;
+  }
+
+  .award-plaque {
+    gap: .75rem;
+    padding: 1rem;
+  }
+
+  .award-seal {
+    font-size: .78rem;
+  }
+
+  .award-details {
+    padding-left: .75rem;
   }
 }
 
@@ -2770,8 +2906,12 @@ html:has(.work-dialog[open]) {
     display: contents;
   }
 
-  .case-copy > :is(.meta, h3, .case-lede) {
+  .case-copy > :is(.meta, h3, .case-lede, .award-plaque) {
     order: -1;
+  }
+
+  .award-plaque {
+    margin: 0 0 1rem;
   }
 
   .case-study .case-media {
@@ -2876,8 +3016,30 @@ html:has(.work-dialog[open]) {
   }
 }
 
+@media (max-width: 540px) {
+  .award-plaque {
+    position: relative;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: .5rem;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .award-details {
+    border: 0;
+    padding: 0;
+  }
+
+  .award-plaque .work-icon {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+  }
+}
+
 @media (max-width: 500px) {
-  .case-study .tayto-results {
+  .case-study :is(.tayto-results, .bowelscreen-results) {
     grid-template-columns: 1fr;
   }
 }
