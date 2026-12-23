@@ -3343,6 +3343,8 @@ html:has(.work-dialog[open]) {
 .featured-case dt { font-weight: 800; font-size: .78rem; color: var(--accent); text-transform: uppercase; }
 .featured-case dd { margin: .25rem 0 0; color: var(--charcoal); line-height: 1.5; }
 .browse-work { margin-top: 2rem; border-top: 1px solid var(--line); scroll-margin-top: 6rem; }
+.work-section > .browse-work { margin-top: 0; border-top: 0; }
+.tailored-work { margin-top: 4rem; padding-top: 3rem; border-top: 1px solid var(--line); }
 .browse-work > h2 { font-size: 2rem; margin: 1.5rem 0; }
 .browse-all-link { display: inline-block; margin-bottom: 1.5rem; font-weight: 800; color: var(--accent); }
 html:not(.js) .browse-all-link { display: none; }
