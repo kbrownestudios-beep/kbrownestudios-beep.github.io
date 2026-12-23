@@ -3351,7 +3351,6 @@ html:not(.js) .browse-all-link { display: none; }
 .browse-work > summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0; font-size: 1.4rem; font-weight: 800; }
 .browse-work[open] > summary span { transform: rotate(180deg); }
 html:not(.js) .browse-work { display: none; }
-.healthcare-share { display: inline-block; margin-top: .75rem; color: var(--accent); font-size: .85rem; }
 .project-toolbar .project-close { display: flex; gap: .5rem; width: auto; border-radius: 4px; padding: .45rem .8rem; font-weight: 750; }
 .project-close .work-icon { flex: none; width: 1.2rem; }
 .results-panel:has(> div:nth-child(3):last-child) { grid-template-columns: repeat(3,minmax(0,1fr)); }
