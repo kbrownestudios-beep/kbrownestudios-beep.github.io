@@ -2072,6 +2072,40 @@ html:not(.js) .case-study .carousel-track > * {
   stroke-linejoin: round;
 }
 
+.industry-intro {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: .75rem 2rem;
+  padding-block: 1.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.industry-intro h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.industry-intro p {
+  margin: 0;
+  max-width: 76ch;
+  color: var(--charcoal);
+  line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+  .industry-intro {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 1.25rem;
+  }
+
+  .industry-intro h3 {
+    font-size: 1.2rem;
+  }
+}
+
 .project-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -2413,6 +2447,27 @@ html:has(.work-dialog[open]) {
   object-fit: contain;
 }
 
+[data-project="childrens-flu"] img { object-position: 50% 88%; }
+[data-project="mychild"] img { object-position: 50% 15%; }
+
+.case-study.flu-case .case-media > :is(.video-frame, video) {
+  width: min(100%, 490px);
+  aspect-ratio: 4 / 5;
+}
+
+.case-study.mychild-case .case-media > :is(.video-frame, video) {
+  width: min(100%, 490px);
+  aspect-ratio: 4 / 5;
+}
+
+.campaign-results-heading {
+  margin: 1.5rem 0 0;
+}
+
+.campaign-results-heading + .results-panel {
+  margin-top: .65rem;
+}
+
 .case-study .case-media .carousel-track {
   background: #000;
 }
@@ -2424,6 +2479,20 @@ html:has(.work-dialog[open]) {
 
 .case-study:not(.hiv-case, .jack-case, .bowelscreen-case) .video-carousel .carousel-track {
   aspect-ratio: 9 / 16;
+}
+
+.case-study .case-media .campaign-carousel {
+  width: min(100%, 390px);
+  background: transparent;
+  border: none;
+}
+
+.case-study .case-media .campaign-carousel .carousel-track {
+  aspect-ratio: 9 / 16;
+}
+
+.campaign-carousel .carousel-track img {
+  object-fit: contain;
 }
 
 /* Keep the play control and carousel navigation clear of the ad copy. */
